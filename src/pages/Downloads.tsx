@@ -82,10 +82,10 @@ const Downloads = () => {
       initial={{ opacity: 0, y: 15 }} 
       animate={{ opacity: 1, y: 0 }} 
       transition={{ duration: '0.4', ease: 'easeOut' }}
-      style={{ maxWidth: '1300px', margin: '0 auto', padding: '50px 30px 40px 30px', color: '#fff', fontFamily: 'system-ui' }}
+      style={{ maxWidth: '1300px', margin: '0 auto', padding: '100px 16px 40px 16px', color: '#fff', fontFamily: 'system-ui', boxSizing: 'border-box' }}
     >
       
-      {/* Sección de Encabezado / Bienvenida con insignia y espacio superior mínimo */}
+      {/* Sección de Encabezado / Bienvenida */}
       <div style={{ textAlign: 'center', marginBottom: '35px' }}>
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -108,25 +108,31 @@ const Downloads = () => {
           }}>
             Software Verificado & Seguro
           </span>
-          <h1 style={{ fontSize: '2.5rem', fontWeight: '800', margin: '0 0 8px 0', letterSpacing: '-1px' }}>
+          <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.5rem)', fontWeight: '800', margin: '0 0 8px 0', letterSpacing: '-1px' }}>
             Centro de Descargas <span style={{ color: '#22c55e' }}>JBDS</span>
           </h1>
-          <p style={{ color: '#9ca3af', fontSize: '1rem', maxWidth: '630px', margin: '0 auto', lineHeight: '1.4' }}>
+          <p style={{ color: '#9ca3af', fontSize: 'clamp(0.9rem, 2vw, 1rem)', maxWidth: '630px', margin: '0 auto', lineHeight: '1.4' }}>
             Explora nuestra selección exclusiva de suites profesionales, sistemas operativos y herramientas optimizadas para llevar tu productividad al siguiente nivel.
           </p>
         </motion.div>
       </div>
 
-      {/* Sección Microsoft Office / Principal */}
-      <div id="section-office" style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: '24px', marginBottom: '50px', scrollMarginTop: '110px' }}>
+      {/* Sección Microsoft Office / Principal (Adaptable a móviles con Grid Inteligente) */}
+      <div id="section-office" style={{ 
+        display: 'grid', 
+        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
+        gap: '24px', 
+        marginBottom: '50px', 
+        scrollMarginTop: '110px' 
+      }}>
         
-        {/* Tarjeta Hero Principal (Izquierda) */}
+        {/* Tarjeta Hero Principal */}
         <motion.div 
           whileHover={{ 
             borderColor: 'rgba(34, 197, 94, 0.6)', 
             boxShadow: '0 0 25px rgba(34, 197, 94, 0.15), inset 0 0 15px rgba(34, 197, 94, 0.05)' 
           }}
-          style={{ ...cardStyle, height: '440px', borderRadius: '26px', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: '24px' }}
+          style={{ ...cardStyle, minHeight: '400px', borderRadius: '26px', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: '24px' }}
         >
           <div style={{
             position: 'absolute',
@@ -142,10 +148,10 @@ const Downloads = () => {
           <span style={{ ...badgeStyle, zIndex: 2 }}>{main.badge}</span>
           <div style={{ position: 'relative', zIndex: 1 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '14px' }}>
-              <div style={{ ...iconBoxStyle, width: '50px', height: '50px', borderRadius: '14px' }}>
+              <div style={{ ...iconBoxStyle, width: '50px', height: '50px', borderRadius: '14px', flexShrink: 0 }}>
                 <img src={main.icon} alt={main.title} style={{ width: '30px', height: '30px', objectFit: 'contain' }} />
               </div>
-              <h2 style={{ fontSize: '2rem', margin: '0', letterSpacing: '-0.5px', textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>{main.title}</h2>
+              <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', margin: '0', letterSpacing: '-0.5px', textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>{main.title}</h2>
             </div>
             <p style={{ color: '#d1d5db', fontSize: '1rem', marginBottom: '20px', lineHeight: '1.4', textShadow: '0 1px 5px rgba(0,0,0,0.5)' }}>{main.description}</p>
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} style={{ width: 'fit-content' }}>
@@ -154,7 +160,7 @@ const Downloads = () => {
           </div>
         </motion.div>
 
-        {/* Tarjetas Secundarias Apiladas (Derecha) */}
+        {/* Tarjetas Secundarias Apiladas */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {storeSections.featuredSide.map((item) => (
             <motion.div 
@@ -163,7 +169,7 @@ const Downloads = () => {
                 borderColor: 'rgba(34, 197, 94, 0.6)', 
                 boxShadow: '0 0 25px rgba(34, 197, 94, 0.15), inset 0 0 15px rgba(34, 197, 94, 0.05)' 
               }}
-              style={{ ...cardStyle, height: '210px', borderRadius: '22px', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '18px 20px' }}
+              style={{ ...cardStyle, minHeight: '190px', borderRadius: '22px', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '18px 20px' }}
             >
               <div style={{
                 position: 'absolute',
@@ -180,8 +186,8 @@ const Downloads = () => {
                 <span style={{ ...badgeStyle, position: 'static', padding: '3px 10px', fontSize: '0.68rem' }}>{item.badge}</span>
               </div>
               
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', position: 'relative', zIndex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', position: 'relative', zIndex: 1, flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: '1 1 200px' }}>
                   <div style={{ ...iconBoxStyle, width: '40px', height: '40px', borderRadius: '10px', flexShrink: 0 }}>
                     <img src={item.icon} alt={item.title} style={{ width: '22px', height: '22px', objectFit: 'contain' }} />
                   </div>
@@ -203,7 +209,7 @@ const Downloads = () => {
       {/* Windows */}
       <div id="section-windows" style={{ scrollMarginTop: '110px', marginBottom: '50px' }}>
         <h2 style={{ fontSize: '1.5rem', marginBottom: '25px' }}>Windows</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '22px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '22px' }}>
           {storeSections.windowsApps.map((app, index) => (
             <CuratedEventCard key={app.slug} app={app} index={index} tag="SISTEMA OPERATIVO" />
           ))}
@@ -213,7 +219,7 @@ const Downloads = () => {
       {/* Chrome & Google (Otros Programas) */}
       <div id="section-otros" style={{ scrollMarginTop: '110px', marginBottom: '50px' }}>
         <h2 style={{ fontSize: '1.5rem', marginBottom: '25px' }}>Chrome & Google</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '22px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '22px' }}>
           {storeSections.chromeApps.map((app, index) => (
             <CuratedEventCard key={app.slug} app={app} index={index} tag="CLOUD Y NAVEGACIÓN" />
           ))}
@@ -223,7 +229,7 @@ const Downloads = () => {
       {/* Suite de Adobe */}
       <div id="section-adobe" style={{ scrollMarginTop: '110px' }}>
         <h2 style={{ fontSize: '1.5rem', marginBottom: '25px' }}>Suite de Adobe</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '22px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '22px' }}>
           {storeSections.adobeApps.map((app, index) => (
             <AdobeLogoCard key={app.slug} app={app} index={index} tag="CREATIVIDAD PROFESIONAL" />
           ))}
@@ -338,9 +344,9 @@ const AdobeLogoCard = ({ app, index, tag }: any) => (
         <div style={{ ...iconBoxStyle, width: '48px', height: '48px', borderRadius: '12px', flexShrink: 0, backgroundColor: 'rgba(255, 255, 255, 0.05)' }}>
           <img src={app.icon} alt={app.title} style={{ width: '28px', height: '28px', objectFit: 'contain' }} />
         </div>
-        <div>
+        <div style={{ minWidth: 0 }}>
           <span style={{ fontSize: '0.70rem', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: '700' }}>{tag}</span>
-          <h3 style={{ fontSize: '1.2rem', margin: '2px 0 0 0', color: '#fff', fontWeight: '800', lineHeight: '1.2' }}>{app.title}</h3>
+          <h3 style={{ fontSize: '1.2rem', margin: '2px 0 0 0', color: '#fff', fontWeight: '800', lineHeight: '1.2', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{app.title}</h3>
         </div>
       </div>
 
@@ -357,8 +363,8 @@ const AdobeLogoCard = ({ app, index, tag }: any) => (
           justifyContent: 'space-between',
           textDecoration: 'none'
         }}>
-          <span style={{ fontSize: '0.82rem', color: '#d1d5db' }}>{app.subtitle}</span>
-          <span style={{ fontSize: '0.8rem', fontWeight: '700', color: '#22c55e' }}>Ver →</span>
+          <span style={{ fontSize: '0.82rem', color: '#d1d5db', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginRight: '8px' }}>{app.subtitle}</span>
+          <span style={{ fontSize: '0.8rem', fontWeight: '700', color: '#22c55e', whiteSpace: 'nowrap' }}>Ver →</span>
         </Link>
       </motion.div>
     </div>
