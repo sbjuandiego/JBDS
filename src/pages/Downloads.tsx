@@ -85,39 +85,87 @@ const Downloads = () => {
       style={{ maxWidth: '1300px', margin: '0 auto', padding: '100px 16px 40px 16px', color: '#fff', fontFamily: 'system-ui', boxSizing: 'border-box' }}
     >
       
-      {/* Sección de Encabezado / Bienvenida */}
-      <div style={{ textAlign: 'center', marginBottom: '35px' }}>
+      {/* Sección de Encabezado / Bienvenida Profesional Rediseñada */}
+      <div style={{ textAlign: 'center', marginBottom: '50px', position: 'relative' }}>
+        
+        {/* Resplandor de fondo sutil para la cabecera */}
+        <div style={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: '350px',
+          height: '140px',
+          background: 'radial-gradient(circle, rgba(34, 197, 94, 0.12) 0%, transparent 70%)',
+          filter: 'blur(40px)',
+          zIndex: -1,
+          pointerEvents: 'none'
+        }} />
+
         <motion.div
-          initial={{ opacity: 0, y: -10 }}
+          initial={{ opacity: 0, y: -15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span style={{
-            backgroundColor: 'rgba(34, 197, 94, 0.1)',
-            color: '#22c55e',
-            border: '1px solid rgba(34, 197, 94, 0.25)',
-            padding: '5px 14px',
-            borderRadius: '30px',
-            fontSize: '0.78rem',
-            fontWeight: '700',
-            textTransform: 'uppercase',
-            letterSpacing: '1px',
-            display: 'inline-block',
-            marginBottom: '10px',
-            backdropFilter: 'blur(10px)'
+          {/* Insignia con indicador de estado en vivo */}
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+            <span style={{
+              backgroundColor: 'rgba(34, 197, 94, 0.1)',
+              color: '#22c55e',
+              border: '1px solid rgba(34, 197, 94, 0.3)',
+              padding: '6px 16px',
+              borderRadius: '30px',
+              fontSize: '0.76rem',
+              fontWeight: '700',
+              textTransform: 'uppercase',
+              letterSpacing: '1.2px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              backdropFilter: 'blur(10px)'
+            }}>
+              <span style={{
+                width: '7px',
+                height: '7px',
+                backgroundColor: '#22c55e',
+                borderRadius: '50%',
+                boxShadow: '0 0 8px #22c55e',
+                display: 'inline-block'
+              }} />
+              Software Verificado & Seguro 2026
+            </span>
+          </div>
+
+          {/* Título Principal con tipografía de alto impacto */}
+          <h1 style={{ 
+            fontSize: 'clamp(2.2rem, 5vw, 3rem)', 
+            fontWeight: '900', 
+            margin: '0 0 12px 0', 
+            letterSpacing: '-1.5px',
+            lineHeight: '1.1'
           }}>
-            Software Verificado & Seguro
-          </span>
-          <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.5rem)', fontWeight: '800', margin: '0 0 8px 0', letterSpacing: '-1px' }}>
-            Centro de Descargas <span style={{ color: '#22c55e' }}>JBDS</span>
+            Centro de Descargas <span style={{ 
+              background: 'linear-gradient(135deg, #22c55e 0%, #4ade80 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent'
+            }}>JBDS</span>
           </h1>
-          <p style={{ color: '#9ca3af', fontSize: 'clamp(0.9rem, 2vw, 1rem)', maxWidth: '630px', margin: '0 auto', lineHeight: '1.4' }}>
+
+          {/* Subtítulo descriptivo mejorado */}
+          <p style={{ 
+            color: '#9ca3af', 
+            fontSize: 'clamp(0.95rem, 2vw, 1.05rem)', 
+            maxWidth: '620px', 
+            margin: '0 auto', 
+            lineHeight: '1.5',
+            fontWeight: '400'
+          }}>
             Explora nuestra selección exclusiva de suites profesionales, sistemas operativos y herramientas optimizadas para llevar tu productividad al siguiente nivel.
           </p>
         </motion.div>
       </div>
 
-      {/* Sección Microsoft Office / Principal (Adaptable a móviles con Grid Inteligente) */}
+      {/* Sección Microsoft Office / Principal */}
       <div id="section-office" style={{ 
         display: 'grid', 
         gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
@@ -129,14 +177,18 @@ const Downloads = () => {
         {/* Tarjeta Hero Principal */}
         <motion.div 
           whileHover={{ 
-            borderColor: 'rgba(34, 197, 94, 0.6)', 
-            boxShadow: '0 0 25px rgba(34, 197, 94, 0.15), inset 0 0 15px rgba(34, 197, 94, 0.05)' 
+            y: -6,
+            scale: 1.015,
+            borderWidth: '3px',
+            borderColor: 'rgba(34, 197, 94, 0.9)', 
+            boxShadow: '0 12px 40px rgba(34, 197, 94, 0.3), inset 0 0 20px rgba(34, 197, 94, 0.1)' 
           }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           style={{ ...cardStyle, minHeight: '400px', borderRadius: '26px', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: '24px' }}
         >
           <div style={{
             position: 'absolute',
-            inset: 0,
+            inset: '-3px',
             borderRadius: 'inherit',
             overflow: 'hidden',
             zIndex: 0,
@@ -166,14 +218,18 @@ const Downloads = () => {
             <motion.div 
               key={item.slug}
               whileHover={{ 
-                borderColor: 'rgba(34, 197, 94, 0.6)', 
-                boxShadow: '0 0 25px rgba(34, 197, 94, 0.15), inset 0 0 15px rgba(34, 197, 94, 0.05)' 
+                y: -6,
+                scale: 1.015,
+                borderWidth: '3px',
+                borderColor: 'rgba(34, 197, 94, 0.9)', 
+                boxShadow: '0 12px 40px rgba(34, 197, 94, 0.3), inset 0 0 20px rgba(34, 197, 94, 0.1)' 
               }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               style={{ ...cardStyle, minHeight: '190px', borderRadius: '22px', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '18px 20px' }}
             >
               <div style={{
                 position: 'absolute',
-                inset: 0,
+                inset: '-3px',
                 borderRadius: 'inherit',
                 overflow: 'hidden',
                 zIndex: 0,
@@ -216,7 +272,7 @@ const Downloads = () => {
         </div>
       </div>
 
-      {/* Chrome & Google (Otros Programas) */}
+      {/* Chrome & Google */}
       <div id="section-otros" style={{ scrollMarginTop: '110px', marginBottom: '50px' }}>
         <h2 style={{ fontSize: '1.5rem', marginBottom: '25px' }}>Chrome & Google</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '22px' }}>
@@ -243,14 +299,18 @@ const CuratedEventCard = ({ app, index, tag }: any) => (
   <motion.div 
     initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: '0.4', delay: index * 0.05 }}
     whileHover={{ 
-      borderColor: 'rgba(34, 197, 94, 0.6)', 
-      boxShadow: '0 0 25px rgba(34, 197, 94, 0.15), inset 0 0 15px rgba(34, 197, 94, 0.05)' 
+      y: -6,
+      scale: 1.015,
+      borderWidth: '3px',
+      borderColor: 'rgba(34, 197, 94, 0.9)', 
+      boxShadow: '0 12px 40px rgba(34, 197, 94, 0.3), inset 0 0 20px rgba(34, 197, 94, 0.1)' 
     }}
+    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
     style={{ ...cardStyle, height: '360px', borderRadius: '24px', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '20px' }}
   >
     <div style={{
       position: 'absolute',
-      inset: 0,
+      inset: '-3px',
       borderRadius: 'inherit',
       overflow: 'hidden',
       zIndex: 0,
@@ -315,9 +375,13 @@ const AdobeLogoCard = ({ app, index, tag }: any) => (
   <motion.div 
     initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: '0.4', delay: index * 0.05 }}
     whileHover={{ 
-      borderColor: 'rgba(34, 197, 94, 0.6)', 
-      boxShadow: '0 0 25px rgba(34, 197, 94, 0.15), inset 0 0 15px rgba(34, 197, 94, 0.05)' 
+      y: -6,
+      scale: 1.015,
+      borderWidth: '3px',
+      borderColor: 'rgba(34, 197, 94, 0.9)', 
+      boxShadow: '0 12px 40px rgba(34, 197, 94, 0.3), inset 0 0 20px rgba(34, 197, 94, 0.1)' 
     }}
+    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
     style={{ ...cardStyle, height: '240px', borderRadius: '24px', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '20px' }}
   >
     <div>
@@ -377,7 +441,7 @@ const cardStyle: React.CSSProperties = {
   overflow: 'hidden', 
   transform: 'translateZ(0)',
   backfaceVisibility: 'hidden',
-  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)' 
+  boxSizing: 'border-box'
 };
 
 const badgeStyle: React.CSSProperties = { position: 'absolute', top: '22px', right: '22px', backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', color: '#fff', padding: '5px 12px', borderRadius: '10px', fontSize: '0.75rem', fontWeight: '600', border: '1px solid rgba(255,255,255,0.1)', zIndex: 2 };

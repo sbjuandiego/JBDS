@@ -52,119 +52,303 @@ function Home() {
 
   return (
     <PageTransition>
-      <div style={{ padding: '20px', maxWidth: '1000px', margin: '0 auto' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '100px 20px 40px 20px', color: '#fff', fontFamily: 'system-ui', boxSizing: 'border-box' }}>
         
         {/* Hero Section */}
-        <div className="glass-panel" style={{ textAlign: 'center', padding: '70px 30px', position: 'relative', overflow: 'hidden' }}>
+        <div className="glass-panel" style={{ 
+          textAlign: 'center', 
+          padding: '80px 30px', 
+          position: 'relative', 
+          overflow: 'hidden',
+          borderRadius: '28px',
+          backgroundColor: '#101010',
+          border: '1px solid rgba(255, 255, 255, 0.1)'
+        }}>
           
           {/* Sutil brillo de fondo */}
           <div style={{
             position: 'absolute',
-            top: '-50%',
+            top: '50%',
             left: '50%',
-            transform: 'translateX(-50%)',
-            width: '300px',
-            height: '300px',
-            background: 'rgba(34, 197, 94, 0.15)',
-            filter: 'blur(80px)',
-            borderRadius: '50%',
-            zIndex: 0
+            transform: 'translate(-50%, -50%)',
+            width: '400px',
+            height: '200px',
+            background: 'radial-gradient(circle, rgba(34, 197, 94, 0.15) 0%, transparent 70%)',
+            filter: 'blur(60px)',
+            zIndex: 0,
+            pointerEvents: 'none'
           }} />
 
           <div style={{ position: 'relative', zIndex: 1 }}>
-            <span style={{
-              background: 'rgba(34, 197, 94, 0.1)',
-              border: '1px solid rgba(34, 197, 94, 0.3)',
-              color: '#22c55e',
-              padding: '6px 16px',
-              borderRadius: '20px',
-              fontSize: '0.85rem',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '1px',
-              display: 'inline-block',
-              marginBottom: '20px'
-            }}>
-              El Estándar Profesional 2026
-            </span>
+            
+            {/* Insignia superior */}
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
+              <span style={{
+                backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                color: '#22c55e',
+                border: '1px solid rgba(34, 197, 94, 0.3)',
+                padding: '6px 16px',
+                borderRadius: '30px',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '1.2px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                backdropFilter: 'blur(10px)'
+              }}>
+                <span style={{
+                  width: '7px',
+                  height: '7px',
+                  backgroundColor: '#22c55e',
+                  borderRadius: '50%',
+                  boxShadow: '0 0 8px #22c55e',
+                  display: 'inline-block'
+                }} />
+                El Estándar Profesional 2026
+              </span>
+            </div>
 
-            <h1 style={{ fontSize: '3.5rem', fontWeight: 800, marginBottom: '20px', lineHeight: '1.2' }}>
-              JBDS <span style={{ color: '#22c55e' }}>PRO SERVICES</span>
+            {/* Título Principal */}
+            <h1 style={{ 
+              fontSize: 'clamp(2.5rem, 5vw, 3.8rem)', 
+              fontWeight: 900, 
+              marginBottom: '20px', 
+              lineHeight: '1.1',
+              letterSpacing: '-1.5px'
+            }}>
+              JBDS <span style={{ 
+                background: 'linear-gradient(135deg, #22c55e 0%, #4ade80 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent'
+              }}>PRO SERVICES</span>
             </h1>
 
-            <p style={{ fontSize: '1.2rem', color: '#aaa', marginBottom: '40px', maxWidth: '700px', margin: '0 auto 40px auto', lineHeight: '1.6' }}>
+            {/* Descripción */}
+            <p style={{ 
+              fontSize: 'clamp(1rem, 2vw, 1.15rem)', 
+              color: '#9ca3af', 
+              marginBottom: '30px', 
+              maxWidth: '680px', 
+              margin: '0 auto 30px auto', 
+              lineHeight: '1.6' 
+            }}>
               La plataforma definitiva para acceder a herramientas de software de alto rendimiento, guías de instalación expertas y recursos optimizados para tu flujo de trabajo.
             </p>
 
-            <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link to="/downloads?cat=all" className="btn-neon">
-                Explorar Catálogo
-              </Link>
-              <Link to="/about" className="btn-outline">
-                Conocer Más
-              </Link>
+            {/* Botones de Acción */}
+            <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                <Link to="/downloads?cat=all" style={{
+                  backgroundColor: '#22c55e',
+                  color: '#000',
+                  padding: '14px 28px',
+                  borderRadius: '14px',
+                  fontWeight: 800,
+                  textDecoration: 'none',
+                  display: 'inline-block',
+                  boxShadow: '0 4px 20px rgba(34, 197, 94, 0.3)'
+                }}>
+                  Explorar Catálogo
+                </Link>
+              </motion.div>
+
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                <Link to="/about" style={{
+                  backgroundColor: 'rgba(25, 25, 25, 0.75)',
+                  color: '#fff',
+                  border: '1px solid rgba(255, 255, 255, 0.15)',
+                  padding: '14px 28px',
+                  borderRadius: '14px',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                  display: 'inline-block',
+                  backdropFilter: 'blur(10px)'
+                }}>
+                  Conocer Más
+                </Link>
+              </motion.div>
             </div>
+
+            {/* Acceso Rápido / Tendencias */}
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginTop: '30px', alignItems: 'center' }}>
+              <span style={{ color: '#9ca3af', fontSize: '0.85rem', fontWeight: 600 }}>Tendencias:</span>
+              {['Windows 11 Pro', 'Adobe Photoshop', 'Office 2026', 'Visual Studio Code'].map((tag, idx) => (
+                <Link key={idx} to="/downloads?search=popular" style={{
+                  backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                  color: '#d1d5db',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  padding: '6px 14px',
+                  borderRadius: '20px',
+                  fontSize: '0.82rem',
+                  textDecoration: 'none',
+                  fontWeight: 500,
+                  transition: 'all 0.2s'
+                }}>
+                  {tag}
+                </Link>
+              ))}
+            </div>
+
           </div>
         </div>
 
         {/* Stats Grid */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
           gap: '20px',
-          marginTop: '40px'
+          marginTop: '30px'
         }}>
           {stats.map((stat, idx) => (
             <motion.div 
               key={idx} 
-              className="glass-panel" 
-              whileHover={{ translateY: -5 }}
-              style={{ textAlign: 'center', padding: '25px' }}
+              whileHover={{ 
+                y: -5,
+                borderColor: 'rgba(34, 197, 94, 0.5)',
+                boxShadow: '0 10px 30px rgba(34, 197, 94, 0.15)'
+              }}
+              transition={{ duration: 0.2 }}
+              style={{ 
+                textAlign: 'center', 
+                padding: '24px',
+                backgroundColor: '#101010',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '20px'
+              }}
             >
-              <h3 style={{ fontSize: '2rem', color: '#22c55e', margin: '0 0 5px 0', fontWeight: 800 }}>{stat.value}</h3>
-              <p style={{ color: '#888', margin: 0, fontSize: '0.9rem', fontWeight: 600 }}>{stat.label}</p>
+              <h3 style={{ fontSize: '2.2rem', color: '#22c55e', margin: '0 0 6px 0', fontWeight: 900, letterSpacing: '-1px' }}>{stat.value}</h3>
+              <p style={{ color: '#9ca3af', margin: 0, fontSize: '0.88rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>{stat.label}</p>
             </motion.div>
           ))}
         </div>
 
+        {/* Tarjeta de Garantía de Seguridad (Trust Banner) */}
+        <motion.div 
+          whileHover={{ borderColor: 'rgba(34, 197, 94, 0.4)' }}
+          style={{ 
+            marginTop: '30px',
+            padding: '24px 30px', 
+            backgroundColor: '#101010', 
+            border: '1px solid rgba(255, 255, 255, 0.1)', 
+            borderRadius: '20px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '20px'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <div style={{
+              width: '44px',
+              height: '44px',
+              backgroundColor: 'rgba(34, 197, 94, 0.1)',
+              borderRadius: '12px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#22c55e',
+              flexShrink: 0
+            }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <div>
+              <h4 style={{ color: '#fff', fontSize: '1.05rem', fontWeight: 700, margin: '0 0 4px 0' }}>Entornos Libres de Malware</h4>
+              <p style={{ color: '#9ca3af', fontSize: '0.88rem', margin: 0 }}>Cada paquete de software es analizado y verificado para garantizar instalaciones limpias.</p>
+            </div>
+          </div>
+          <span style={{ color: '#22c55e', fontSize: '0.85rem', fontWeight: 700, backgroundColor: 'rgba(34, 197, 94, 0.1)', padding: '6px 12px', borderRadius: '8px' }}>
+            Protocolo Seguro 2026
+          </span>
+        </motion.div>
+
         {/* Features Grid */}
-        <div style={{ marginTop: '60px' }}>
+        <div style={{ marginTop: '70px' }}>
           <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-            <h2 style={{ fontSize: '2.2rem', marginBottom: '10px' }}>Categorías Principales</h2>
-            <p style={{ color: '#888' }}>Soluciones diseñadas para cubrir cada necesidad de tu entorno digital.</p>
+            <h2 style={{ fontSize: '2.2rem', marginBottom: '10px', fontWeight: 800, letterSpacing: '-0.5px' }}>Categorías Principales</h2>
+            <p style={{ color: '#9ca3af', fontSize: '1rem' }}>Soluciones diseñadas para cubrir cada necesidad de tu entorno digital.</p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '25px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
             {features.map((feat, idx) => (
               <motion.div 
                 key={idx}
-                className="glass-panel"
-                whileHover={{ scale: 1.02 }}
-                style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '35px' }}
+                whileHover={{ 
+                  y: -6,
+                  scale: 1.015,
+                  borderWidth: '2px',
+                  borderColor: 'rgba(34, 197, 94, 0.8)', 
+                  boxShadow: '0 12px 40px rgba(34, 197, 94, 0.25), inset 0 0 15px rgba(34, 197, 94, 0.08)' 
+                }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                style={{ 
+                  display: 'flex', 
+                  flexDirection: 'column', 
+                  justifyContent: 'space-between', 
+                  padding: '32px',
+                  backgroundColor: '#101010',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  borderRadius: '24px',
+                  position: 'relative',
+                  overflow: 'hidden'
+                }}
               >
                 <div>
                   <div style={{ 
-                    width: '55px', 
-                    height: '55px', 
+                    width: '52px', 
+                    height: '52px', 
                     background: 'rgba(34, 197, 94, 0.1)', 
                     border: '1px solid rgba(34, 197, 94, 0.3)', 
-                    borderRadius: '16px', 
+                    borderRadius: '14px', 
                     display: 'flex', 
                     alignItems: 'center', 
                     justifyContent: 'center', 
                     color: '#22c55e',
-                    marginBottom: '20px' 
+                    marginBottom: '22px' 
                   }}>
                     {feat.icon}
                   </div>
-                  <h3 style={{ fontSize: '1.4rem', marginBottom: '15px', color: '#fff' }}>{feat.title}</h3>
-                  <p style={{ color: '#aaa', fontSize: '0.95rem', lineHeight: '1.6', marginBottom: '25px' }}>{feat.desc}</p>
+                  <h3 style={{ fontSize: '1.35rem', marginBottom: '12px', color: '#fff', fontWeight: '800', letterSpacing: '-0.5px' }}>{feat.title}</h3>
+                  <p style={{ color: '#9ca3af', fontSize: '0.92rem', lineHeight: '1.6', marginBottom: '30px' }}>{feat.desc}</p>
                 </div>
-                <Link to={feat.link} style={{ color: '#22c55e', textDecoration: 'none', fontWeight: 700, fontSize: '0.9rem' }}>
+
+                <Link to={feat.link} style={{ 
+                  color: '#22c55e', 
+                  textDecoration: 'none', 
+                  fontWeight: 700, 
+                  fontSize: '0.9rem',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  width: 'fit-content'
+                }}>
                   Ver herramientas →
                 </Link>
               </motion.div>
             ))}
+          </div>
+        </div>
+
+        {/* Mini FAQ Section */}
+        <div style={{ marginTop: '70px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+            <h2 style={{ fontSize: '2rem', marginBottom: '10px', fontWeight: 800 }}>¿Tienes Dudas?</h2>
+            <p style={{ color: '#9ca3af', fontSize: '0.95rem' }}>Respuestas rápidas sobre el acceso y uso de los recursos.</p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px' }}>
+            <div style={{ backgroundColor: '#101010', border: '1px solid rgba(255, 255, 255, 0.1)', padding: '24px', borderRadius: '20px' }}>
+              <h4 style={{ color: '#fff', fontSize: '1.05rem', fontWeight: 700, marginBottom: '8px' }}>¿Las descargas incluyen guías?</h4>
+              <p style={{ color: '#9ca3af', fontSize: '0.9rem', lineHeight: '1.5', margin: 0 }}>Sí, cada software cuenta con instrucciones detalladas paso a paso para asegurar una correcta activación y configuración.</p>
+            </div>
+            <div style={{ backgroundColor: '#101010', border: '1px solid rgba(255, 255, 255, 0.1)', padding: '24px', borderRadius: '20px' }}>
+              <h4 style={{ color: '#fff', fontSize: '1.05rem', fontWeight: 700, marginBottom: '8px' }}>¿Con qué frecuencia se actualizan?</h4>
+              <p style={{ color: '#9ca3af', fontSize: '0.9rem', lineHeight: '1.5', margin: 0 }}>El catálogo se renueva de forma constante para ofrecer siempre las versiones más recientes listas para el año en curso.</p>
+            </div>
           </div>
         </div>
 
